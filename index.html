@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lina · 2CV de collection à La Réunion</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EFE6;
+    --cream-2:#EAE3D5;
+    --paper:#FBF8F2;
+    --ink:#1F1C18;
+    --ink-2:#46413A;
+    --ink-3:#7B746A;
+    --sage:#9DAE94;
+    --sage-deep:#6E7F66;
+    --sky:#BBCDD3;
+    --line:#D9D1C2;
+  }
+  html,body{background:var(--paper);color:var(--ink);font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  .serif{font-family:'Cormorant Garamond',ui-serif,Georgia,serif;letter-spacing:-0.01em;}
+  .italic-serif{font-family:'Cormorant Garamond',ui-serif,serif;font-style:italic;}
+  .eyebrow{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-3);font-weight:500;}
+  .rule{height:1px;background:var(--line);}
+  .v-rule{width:1px;background:var(--line);}
+  .grain{background-image:radial-gradient(rgba(31,28,24,0.035) 1px,transparent 1px);background-size:3px 3px;}
+  .btn-primary{background:var(--ink);color:var(--paper);transition:all .25s ease;}
+  .btn-primary:hover{background:var(--sage-deep);}
+  .btn-ghost{border:1px solid var(--ink);color:var(--ink);transition:all .25s ease;}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.5);}
+  .photo{background:var(--cream-2);position:relative;overflow:hidden;}
+  .photo::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,rgba(31,28,24,0.04) 0 1px,transparent 1px 14px);}
+  .photo .lbl{position:absolute;left:14px;bottom:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.12em;color:var(--ink-2);text-transform:uppercase;background:rgba(251,248,242,.85);padding:4px 8px;border:1px solid var(--line);}
+  .num{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--sage-deep);}
+  .link-underline{position:relative;}
+  .link-underline::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform-origin:left;transform:scaleX(.3);transition:transform .3s ease;}
+  .link-underline:hover::after{transform:scaleX(1);}
+  .star{color:var(--sage-deep);}
+  .marquee{display:flex;gap:64px;animation:slide 38s linear infinite;}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  details summary{list-style:none;cursor:pointer;}
+  details summary::-webkit-details-marker{display:none;}
+  .form-field{background:transparent;border:none;border-bottom:1px solid var(--line);padding:14px 0;font:inherit;color:var(--ink);width:100%;outline:none;transition:border-color .2s;}
+  .form-field:focus{border-color:var(--ink);}
+  .form-field::placeholder{color:var(--ink-3);}
+  .lightbox{position:fixed;inset:0;background:rgba(20,18,15,.92);z-index:90;display:none;align-items:center;justify-content:center;padding:24px;}
+  .lightbox.open{display:flex;}
+  .lightbox .frame{max-width:1100px;width:100%;aspect-ratio:3/2;background:var(--cream-2);position:relative;}
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;}
+  .wa-float a{display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;background:#1F1C18;color:#FBF8F2;border-radius:999px;box-shadow:0 8px 30px rgba(31,28,24,.18);transition:transform .25s ease, background .25s ease;}
+  .wa-float a:hover{transform:translateY(-2px);background:var(--sage-deep);}
+  .scroll-fade > *{opacity:0;transform:translateY(14px);transition:opacity .9s ease, transform .9s ease;}
+  .scroll-fade.visible > *{opacity:1;transform:translateY(0);}
+  .vintage-card{background:var(--paper);border:1px solid var(--line);}
+  .price-card:hover{background:var(--cream);}
+  /* Hero illustrative 2CV silhouette */
+  .hero-photo{background:linear-gradient(180deg,#E9E2D3 0%,#D7D0BF 60%,#C7BFA9 100%);}
+  .hero-photo::before{background-image:repeating-linear-gradient(135deg,rgba(31,28,24,0.05) 0 1px,transparent 1px 18px);}
+  .badge-circle{width:120px;height:120px;border-radius:999px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;line-height:1.1;}
+  .gallery-tile:hover .photo{filter:brightness(.97);}
+  ::selection{background:var(--sage);color:var(--ink);}
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- TOP BAR -->
+<header class="fixed top-0 inset-x-0 z-50" style="background:rgba(251,248,242,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-3">
+      <span class="serif text-2xl leading-none">Lina</span>
+      <span class="hidden sm:inline italic-serif text-sm text-[color:var(--ink-3)]">— 2CV de collection · La Réunion</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm text-[color:var(--ink-2)]">
+      <a href="#vehicule" class="link-underline">Le véhicule</a>
+      <a href="#occasions" class="link-underline">Occasions</a>
+      <a href="#tarifs" class="link-underline">Tarifs</a>
+      <a href="#galerie" class="link-underline">Galerie</a>
+      <a href="#contact" class="link-underline">Réserver</a>
+    </nav>
+    <a href="#contact" class="btn-primary px-5 py-2.5 text-sm tracking-wide">Réserver une date</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="pt-20">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10 pt-10 md:pt-14">
+    <div class="flex items-center justify-between text-xs text-[color:var(--ink-3)] tracking-widest uppercase mb-8">
+      <span>Saint-Paul · Île de La Réunion</span>
+      <span class="hidden sm:inline">Établie en 1972 · Restaurée en 2019</span>
+      <span>N° 04 / La 2CV blanche</span>
+    </div>
+
+    <h1 class="serif text-[clamp(54px,9vw,148px)] leading-[0.95] tracking-tight">
+      Vivez La Réunion <br/>
+      <span class="italic-serif" style="color:var(--sage-deep);">autrement.</span>
+    </h1>
+
+    <div class="mt-8 md:mt-10 grid md:grid-cols-12 gap-6 md:gap-10 items-end">
+      <p class="md:col-span-5 text-[17px] leading-relaxed text-[color:var(--ink-2)] max-w-md">
+        Une 2CV blanche, deux phares ronds, le toit ouvert sur le ciel de l'océan Indien. Louez la voiture qui transforme une journée en souvenir — pour un mariage, un shooting, une balade lente le long du littoral.
+      </p>
+      <div class="md:col-span-4 flex flex-wrap items-center gap-3">
+        <a href="#contact" class="btn-primary px-7 py-4 text-sm tracking-wide">Réserver votre journée</a>
+        <a href="#vehicule" class="btn-ghost px-6 py-4 text-sm tracking-wide">Découvrir Joséphine</a>
+      </div>
+      <div class="md:col-span-3 flex md:justify-end items-center gap-4 text-sm text-[color:var(--ink-2)]">
+        <div class="flex">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span>4.9 / 5 — 87 expériences</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero photo -->
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10 mt-12 md:mt-16">
+    <div class="photo hero-photo aspect-[16/8] relative">
+      <!-- Stylised 2CV silhouette (simple shape, allowed) -->
+      <svg viewBox="0 0 1600 800" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <!-- horizon line -->
+        <line x1="0" y1="600" x2="1600" y2="600" stroke="#1F1C18" stroke-opacity=".18" stroke-width="1"/>
+        <!-- distant mountain (Piton) -->
+        <path d="M 0 600 L 360 420 L 540 510 L 760 380 L 980 500 L 1240 430 L 1600 560 L 1600 600 Z" fill="#1F1C18" fill-opacity=".08"/>
+        <!-- simple 2CV silhouette built from rects/circles/ellipses only -->
+        <g transform="translate(540 430)">
+          <!-- body bottom -->
+          <rect x="20" y="160" width="640" height="40" rx="6" fill="#FBF8F2"/>
+          <!-- main body -->
+          <rect x="60" y="100" width="560" height="80" rx="20" fill="#FBF8F2"/>
+          <!-- roof / canvas -->
+          <ellipse cx="340" cy="80" rx="240" ry="80" fill="#FBF8F2"/>
+          <!-- windows -->
+          <rect x="160" y="50" width="160" height="60" rx="10" fill="#46413A" opacity=".55"/>
+          <rect x="340" y="50" width="160" height="60" rx="10" fill="#46413A" opacity=".55"/>
+          <!-- headlight -->
+          <circle cx="80" cy="140" r="20" fill="#EAE3D5" stroke="#1F1C18" stroke-width="2"/>
+          <!-- fender details -->
+          <rect x="40" y="170" width="600" height="6" fill="#1F1C18" opacity=".12"/>
+          <!-- wheels -->
+          <circle cx="170" cy="210" r="52" fill="#1F1C18"/>
+          <circle cx="170" cy="210" r="22" fill="#FBF8F2"/>
+          <circle cx="540" cy="210" r="52" fill="#1F1C18"/>
+          <circle cx="540" cy="210" r="22" fill="#FBF8F2"/>
+        </g>
+        <!-- sun -->
+        <circle cx="1240" cy="240" r="80" fill="#F4EFE6" opacity=".9"/>
+      </svg>
+      <span class="lbl">PHOTO · 2CV blanche, côte ouest, fin d'après-midi</span>
+      <div class="absolute top-6 right-6 chip px-3 py-2 text-xs tracking-widest uppercase text-[color:var(--ink-2)]">Toit ouvert · 4 places</div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="mt-12 border-y" style="border-color:var(--line);">
+    <div class="overflow-hidden py-5">
+      <div class="marquee whitespace-nowrap serif text-2xl italic-serif text-[color:var(--ink-2)]">
+        <span>Mariages</span><span>·</span><span>Shootings photo</span><span>·</span><span>Balades couple</span><span>·</span><span>Anniversaires</span><span>·</span><span>Tourisme lent</span><span>·</span><span>Demandes en mariage</span><span>·</span><span>Souvenirs de famille</span><span>·</span>
+        <span>Mariages</span><span>·</span><span>Shootings photo</span><span>·</span><span>Balades couple</span><span>·</span><span>Anniversaires</span><span>·</span><span>Tourisme lent</span><span>·</span><span>Demandes en mariage</span><span>·</span><span>Souvenirs de famille</span><span>·</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LE VEHICULE -->
+<section id="vehicule" class="py-24 md:py-32">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10">
+    <div class="flex items-baseline justify-between mb-12">
+      <div class="flex items-baseline gap-6">
+        <span class="eyebrow">01 — Le véhicule</span>
+        <span class="italic-serif text-[color:var(--ink-3)]">Joséphine</span>
+      </div>
+      <span class="text-sm text-[color:var(--ink-3)] hidden md:inline">Citroën 2CV6 Spécial · 1972</span>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12">
+      <div class="md:col-span-7">
+        <div class="photo aspect-[4/3]">
+          <span class="lbl">PHOTO · 2CV de profil, lumière dorée</span>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div class="photo aspect-[4/3]"><span class="lbl">PHOTO · Calandre & phares</span></div>
+          <div class="photo aspect-[4/3]"><span class="lbl">PHOTO · Intérieur, banquette</span></div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 md:pl-6">
+        <h2 class="serif text-5xl md:text-6xl leading-[1.02] mb-6">
+          Une vieille dame <span class="italic-serif" style="color:var(--sage-deep);">qui sait recevoir.</span>
+        </h2>
+        <p class="text-[17px] leading-relaxed text-[color:var(--ink-2)] mb-8">
+          Joséphine a quitté Levallois en 1972 et a traversé l'océan en 1984. Restaurée pièce par pièce en 2019 — peinture blanche d'origine, capote crème, sellerie réfectionnée à la main par un artisan de Saint-Pierre. Elle roule doucement, c'est sa promesse.
+        </p>
+
+        <div class="rule"></div>
+        <dl class="grid grid-cols-2 gap-y-5 gap-x-8 py-8 text-sm">
+          <div><dt class="text-[color:var(--ink-3)] tracking-widest uppercase text-[11px] mb-1">Année</dt><dd class="serif text-2xl">1972</dd></div>
+          <div><dt class="text-[color:var(--ink-3)] tracking-widest uppercase text-[11px] mb-1">Couleur</dt><dd class="serif text-2xl">Blanc Meije</dd></div>
+          <div><dt class="text-[color:var(--ink-3)] tracking-widest uppercase text-[11px] mb-1">Places</dt><dd class="serif text-2xl">4 passagers</dd></div>
+          <div><dt class="text-[color:var(--ink-3)] tracking-widest uppercase text-[11px] mb-1">Toit</dt><dd class="serif text-2xl">Décapotable</dd></div>
+          <div><dt class="text-[color:var(--ink-3)] tracking-widest uppercase text-[11px] mb-1">Boîte</dt><dd class="serif text-2xl">Manuelle, 4 rapports</dd></div>
+          <div><dt class="text-[color:var(--ink-3)] tracking-widest uppercase text-[11px] mb-1">Vitesse de croisière</dt><dd class="serif text-2xl">60 km/h</dd></div>
+        </dl>
+        <div class="rule"></div>
+
+        <div class="flex items-center gap-3 mt-8">
+          <div class="badge-circle" style="background:var(--cream);">
+            <span class="text-[15px]">Restaurée<br/>avec soin<br/><span class="not-italic text-[10px] tracking-widest uppercase text-[color:var(--ink-3)]">2019</span></span>
+          </div>
+          <div class="text-sm text-[color:var(--ink-2)] leading-relaxed max-w-[260px]">
+            Entretien annuel par un mécanicien spécialiste 2CV à Saint-Denis. Assurance tout-risque incluse pour chaque location.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section id="occasions" class="py-24 md:py-32" style="background:var(--cream);">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10">
+    <div class="flex items-baseline justify-between mb-12">
+      <div class="flex items-baseline gap-6">
+        <span class="eyebrow">02 — Pour quelle occasion ?</span>
+      </div>
+    </div>
+
+    <h2 class="serif text-5xl md:text-7xl leading-[1.02] max-w-3xl mb-16">
+      Six raisons de prendre <span class="italic-serif" style="color:var(--sage-deep);">la route lente.</span>
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-px" style="background:var(--line);">
+      <!-- card -->
+      <article class="bg-[color:var(--cream)] p-8 md:p-10 flex flex-col gap-5">
+        <span class="num text-5xl">i.</span>
+        <h3 class="serif text-3xl">Mariage</h3>
+        <p class="text-[15px] leading-relaxed text-[color:var(--ink-2)]">La voiture des mariés. Cortège, sortie d'église, photos sur le rooftop d'un hôtel. Décor floral inclus sur demande.</p>
+        <span class="mt-auto text-xs tracking-widest uppercase text-[color:var(--ink-3)]">Demi-journée · Journée</span>
+      </article>
+      <article class="bg-[color:var(--cream)] p-8 md:p-10 flex flex-col gap-5">
+        <span class="num text-5xl">ii.</span>
+        <h3 class="serif text-3xl">Shooting photo</h3>
+        <p class="text-[15px] leading-relaxed text-[color:var(--ink-2)]">Mode, lifestyle, séance EVJF, contenus de marque. La 2CV blanche est un studio à ciel ouvert.</p>
+        <span class="mt-auto text-xs tracking-widest uppercase text-[color:var(--ink-3)]">2h · Demi-journée</span>
+      </article>
+      <article class="bg-[color:var(--cream)] p-8 md:p-10 flex flex-col gap-5">
+        <span class="num text-5xl">iii.</span>
+        <h3 class="serif text-3xl">Balade en couple</h3>
+        <p class="text-[15px] leading-relaxed text-[color:var(--ink-2)]">Le tour de l'île à votre rythme, capote ouverte. Un panier pique-nique préparé par un traiteur local, sur demande.</p>
+        <span class="mt-auto text-xs tracking-widest uppercase text-[color:var(--ink-3)]">Demi-journée · Journée</span>
+      </article>
+      <article class="bg-[color:var(--cream)] p-8 md:p-10 flex flex-col gap-5">
+        <span class="num text-5xl">iv.</span>
+        <h3 class="serif text-3xl">Sortie en famille</h3>
+        <p class="text-[15px] leading-relaxed text-[color:var(--ink-2)]">Quatre places, la petite-cousine, le grand-père nostalgique. Un dimanche que personne n'oubliera.</p>
+        <span class="mt-auto text-xs tracking-widest uppercase text-[color:var(--ink-3)]">Journée</span>
+      </article>
+      <article class="bg-[color:var(--cream)] p-8 md:p-10 flex flex-col gap-5">
+        <span class="num text-5xl">v.</span>
+        <h3 class="serif text-3xl">Tourisme lent</h3>
+        <p class="text-[15px] leading-relaxed text-[color:var(--ink-2)]">Découvrir la Route des Tamarins, la pointe au Sel, Hell-Bourg. Itinéraires conseillés fournis avec les clés.</p>
+        <span class="mt-auto text-xs tracking-widest uppercase text-[color:var(--ink-3)]">Journée · Weekend</span>
+      </article>
+      <article class="bg-[color:var(--cream)] p-8 md:p-10 flex flex-col gap-5">
+        <span class="num text-5xl">vi.</span>
+        <h3 class="serif text-3xl">Anniversaire & événement</h3>
+        <p class="text-[15px] leading-relaxed text-[color:var(--ink-2)]">Cadeau d'anniversaire, demande en mariage, séminaire d'entreprise. Joséphine se prête au jeu.</p>
+        <span class="mt-auto text-xs tracking-widest uppercase text-[color:var(--ink-3)]">2h · Demi-journée</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT CA MARCHE -->
+<section id="process" class="py-24 md:py-32">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10">
+    <div class="flex items-baseline gap-6 mb-12">
+      <span class="eyebrow">03 — Comment ça marche</span>
+    </div>
+
+    <h2 class="serif text-5xl md:text-7xl leading-[1.02] max-w-3xl mb-20">
+      Trois étapes, <span class="italic-serif" style="color:var(--sage-deep);">pas une de plus.</span>
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-10 md:gap-16">
+      <div>
+        <div class="flex items-center gap-5 mb-6">
+          <span class="serif text-7xl leading-none" style="color:var(--sage-deep);">01</span>
+          <div class="v-rule h-16"></div>
+          <span class="italic-serif text-xl">Choisissez votre date</span>
+        </div>
+        <p class="text-[16px] leading-relaxed text-[color:var(--ink-2)] max-w-xs">
+          Indiquez votre date, l'occasion, et où vous souhaitez retrouver Joséphine. Réponse sous 24 heures, toujours par un humain.
+        </p>
+      </div>
+      <div>
+        <div class="flex items-center gap-5 mb-6">
+          <span class="serif text-7xl leading-none" style="color:var(--sage-deep);">02</span>
+          <div class="v-rule h-16"></div>
+          <span class="italic-serif text-xl">Confirmez la réservation</span>
+        </div>
+        <p class="text-[16px] leading-relaxed text-[color:var(--ink-2)] max-w-xs">
+          Devis sur mesure et acompte de 30 %. Contrat clair, assurance incluse, kilométrage libre sur l'île.
+        </p>
+      </div>
+      <div>
+        <div class="flex items-center gap-5 mb-6">
+          <span class="serif text-7xl leading-none" style="color:var(--sage-deep);">03</span>
+          <div class="v-rule h-16"></div>
+          <span class="italic-serif text-xl">Profitez</span>
+        </div>
+        <p class="text-[16px] leading-relaxed text-[color:var(--ink-2)] max-w-xs">
+          On vous remet les clés, un itinéraire conseillé, et un numéro disponible 7j/7 en cas de besoin. Le reste vous appartient.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs" class="py-24 md:py-32" style="background:var(--ink);color:var(--paper);">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10">
+    <div class="flex items-baseline gap-6 mb-12 text-[color:var(--cream)]">
+      <span class="eyebrow" style="color:rgba(244,239,230,.55);">04 — Tarifs</span>
+    </div>
+
+    <h2 class="serif text-5xl md:text-7xl leading-[1.02] max-w-3xl mb-16">
+      Trois formules <span class="italic-serif" style="color:var(--sage);">simples.</span>
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-px" style="background:rgba(244,239,230,.12);">
+      <!-- demi journee -->
+      <div class="price-card p-10 transition" style="background:var(--ink);">
+        <div class="flex items-center justify-between mb-8">
+          <span class="italic-serif text-xl text-[color:var(--cream)]">Demi-journée</span>
+          <span class="text-xs tracking-widest uppercase text-[color:var(--sage)]">4 heures</span>
+        </div>
+        <div class="serif text-7xl leading-none mb-4">149<span class="text-3xl italic-serif" style="color:var(--sage);">€</span></div>
+        <p class="text-sm text-[color:var(--cream)] opacity-70 mb-8">L'essentiel pour une séance photo, une demande en mariage ou un déjeuner sur la côte.</p>
+        <ul class="space-y-3 text-sm text-[color:var(--cream)]">
+          <li class="flex gap-3"><span style="color:var(--sage);">—</span> 100 km inclus</li>
+          <li class="flex gap-3"><span style="color:var(--sage);">—</span> Livraison ouest de l'île</li>
+          <li class="flex gap-3"><span style="color:var(--sage);">—</span> Carburant inclus</li>
+          <li class="flex gap-3"><span style="color:var(--sage);">—</span> Assurance tout-risque</li>
+        </ul>
+      </div>
+      <!-- journee -->
+      <div class="price-card p-10 relative transition" style="background:var(--sage-deep);color:var(--paper);">
+        <div class="absolute -top-3 left-10 text-[10px] tracking-widest uppercase px-3 py-1" style="background:var(--paper);color:var(--ink);">Le plus choisi</div>
+        <div class="flex items-center justify-between mb-8">
+          <span class="italic-serif text-xl">Journée</span>
+          <span class="text-xs tracking-widest uppercase" style="color:rgba(244,239,230,.7);">8 heures</span>
+        </div>
+        <div class="serif text-7xl leading-none mb-4">249<span class="text-3xl italic-serif">€</span></div>
+        <p class="text-sm opacity-85 mb-8">Le tour de l'île, un mariage entier, un dimanche en famille — toute une journée à votre rythme.</p>
+        <ul class="space-y-3 text-sm">
+          <li class="flex gap-3"><span>—</span> 250 km inclus</li>
+          <li class="flex gap-3"><span>—</span> Livraison sur toute l'île</li>
+          <li class="flex gap-3"><span>—</span> Carburant inclus</li>
+          <li class="flex gap-3"><span>—</span> Itinéraire personnalisé</li>
+          <li class="flex gap-3"><span>—</span> Panier pique-nique sur demande</li>
+        </ul>
+      </div>
+      <!-- weekend -->
+      <div class="price-card p-10 transition" style="background:var(--ink);">
+        <div class="flex items-center justify-between mb-8">
+          <span class="italic-serif text-xl text-[color:var(--cream)]">Weekend</span>
+          <span class="text-xs tracking-widest uppercase text-[color:var(--sage)]">Vendredi soir — Lundi matin</span>
+        </div>
+        <div class="serif text-7xl leading-none mb-4">499<span class="text-3xl italic-serif" style="color:var(--sage);">€</span></div>
+        <p class="text-sm text-[color:var(--cream)] opacity-70 mb-8">Pour les escapades dans le cirque de Cilaos, un séjour à Hell-Bourg, ou simplement prendre le temps.</p>
+        <ul class="space-y-3 text-sm text-[color:var(--cream)]">
+          <li class="flex gap-3"><span style="color:var(--sage);">—</span> Kilométrage libre</li>
+          <li class="flex gap-3"><span style="color:var(--sage);">—</span> Livraison sur toute l'île</li>
+          <li class="flex gap-3"><span style="color:var(--sage);">—</span> Premier plein offert</li>
+          <li class="flex gap-3"><span style="color:var(--sage);">—</span> Assistance 7j/7</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-10 text-sm text-[color:var(--cream)] opacity-60 italic-serif">
+      Caution de 1 500 €. Conducteur âgé de 25 ans minimum, permis depuis 3 ans. Devis personnalisé pour les mariages et événements.
+    </p>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" class="py-24 md:py-32">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10">
+    <div class="flex items-baseline justify-between mb-12">
+      <span class="eyebrow">05 — Galerie</span>
+      <span class="hidden md:inline italic-serif text-[color:var(--ink-3)]">Cliquez pour agrandir</span>
+    </div>
+
+    <h2 class="serif text-5xl md:text-7xl leading-[1.02] max-w-3xl mb-16">
+      Des souvenirs <span class="italic-serif" style="color:var(--sage-deep);">en lumière naturelle.</span>
+    </h2>
+
+    <!-- Mosaic -->
+    <div class="grid grid-cols-12 gap-4 md:gap-6">
+      <button class="gallery-tile col-span-6 md:col-span-5" data-lb="1"><div class="photo aspect-[4/5]"><span class="lbl">PHOTO · Mariés, cap La Houssaye</span></div></button>
+      <button class="gallery-tile col-span-6 md:col-span-4" data-lb="2"><div class="photo aspect-[4/5]"><span class="lbl">PHOTO · Détail capote, fin de journée</span></div></button>
+      <button class="gallery-tile col-span-12 md:col-span-3 md:row-span-2" data-lb="3"><div class="photo aspect-[3/4] md:h-full"><span class="lbl">PHOTO · Couple, route littorale</span></div></button>
+      <button class="gallery-tile col-span-6 md:col-span-3" data-lb="4"><div class="photo aspect-[4/3]"><span class="lbl">PHOTO · Volant & tableau de bord</span></div></button>
+      <button class="gallery-tile col-span-6 md:col-span-3" data-lb="5"><div class="photo aspect-[4/3]"><span class="lbl">PHOTO · Pique-nique, plage de l'Hermitage</span></div></button>
+      <button class="gallery-tile col-span-12 md:col-span-3" data-lb="6"><div class="photo aspect-[4/3]"><span class="lbl">PHOTO · Toit ouvert, ciel pastel</span></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<section id="temoignages" class="py-24 md:py-32" style="background:var(--cream);">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10">
+    <div class="flex items-baseline gap-6 mb-12">
+      <span class="eyebrow">06 — Ils ont conduit Joséphine</span>
+    </div>
+
+    <h2 class="serif text-5xl md:text-7xl leading-[1.02] max-w-3xl mb-16">
+      L'émotion <span class="italic-serif" style="color:var(--sage-deep);">d'abord.</span>
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-8 md:gap-10">
+      <!-- t1 -->
+      <figure class="vintage-card p-8 md:p-10 flex flex-col">
+        <div class="flex mb-5 text-lg"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <blockquote class="serif text-2xl md:text-3xl leading-[1.2] mb-8">
+          « Nous avons quitté l'église à 16 h, capote ouverte, sous les applaudissements. Aujourd'hui c'est <span class="italic-serif">la photo</span> qu'on garde sur la cheminée. »
+        </blockquote>
+        <figcaption class="flex items-center gap-4 mt-auto pt-6 border-t" style="border-color:var(--line);">
+          <div class="photo w-12 h-12 rounded-full" style="border-radius:9999px;"><span class="lbl" style="left:6px;bottom:4px;font-size:8px;">PHOTO</span></div>
+          <div>
+            <div class="serif text-lg leading-tight">Élise & Marc</div>
+            <div class="text-xs tracking-widest uppercase text-[color:var(--ink-3)]">Mariage · Saint-Gilles</div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="vintage-card p-8 md:p-10 flex flex-col">
+        <div class="flex mb-5 text-lg"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <blockquote class="serif text-2xl md:text-3xl leading-[1.2] mb-8">
+          « Pour mes 30 ans, mon copain a loué la 2CV toute une journée. On a roulé jusqu'à Cilaos, en chantant des trucs ringards. <span class="italic-serif">Parfait.</span> »
+        </blockquote>
+        <figcaption class="flex items-center gap-4 mt-auto pt-6 border-t" style="border-color:var(--line);">
+          <div class="photo w-12 h-12" style="border-radius:9999px;"><span class="lbl" style="left:6px;bottom:4px;font-size:8px;">PHOTO</span></div>
+          <div>
+            <div class="serif text-lg leading-tight">Anaïs T.</div>
+            <div class="text-xs tracking-widest uppercase text-[color:var(--ink-3)]">Anniversaire · Cilaos</div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="vintage-card p-8 md:p-10 flex flex-col">
+        <div class="flex mb-5 text-lg"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <blockquote class="serif text-2xl md:text-3xl leading-[1.2] mb-8">
+          « Shooting éditorial pour notre marque de vêtements. La voiture <span class="italic-serif">crée la photo</span> avant même qu'on appuie sur l'obturateur. »
+        </blockquote>
+        <figcaption class="flex items-center gap-4 mt-auto pt-6 border-t" style="border-color:var(--line);">
+          <div class="photo w-12 h-12" style="border-radius:9999px;"><span class="lbl" style="left:6px;bottom:4px;font-size:8px;">PHOTO</span></div>
+          <div>
+            <div class="serif text-lg leading-tight">Studio Filao</div>
+            <div class="text-xs tracking-widest uppercase text-[color:var(--ink-3)]">Shooting · Étang-Salé</div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 md:py-32">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10">
+    <div class="grid md:grid-cols-12 gap-12 md:gap-20">
+      <div class="md:col-span-5">
+        <span class="eyebrow">07 — Réservation</span>
+        <h2 class="serif text-5xl md:text-7xl leading-[1.02] mt-6 mb-8">
+          Réservez <span class="italic-serif" style="color:var(--sage-deep);">votre date.</span>
+        </h2>
+        <p class="text-[17px] leading-relaxed text-[color:var(--ink-2)] mb-10 max-w-md">
+          Dites-nous simplement quand, pour quelle occasion, et où. Nous revenons vers vous sous 24 heures avec un devis sur mesure et nos disponibilités.
+        </p>
+
+        <div class="space-y-6 text-sm">
+          <div class="flex items-start gap-5">
+            <span class="italic-serif text-[color:var(--sage-deep)] text-2xl leading-none">→</span>
+            <div>
+              <div class="serif text-xl mb-1">WhatsApp</div>
+              <a href="https://wa.me/262692000000" class="link-underline text-[color:var(--ink-2)]">+262 692 00 00 00</a> <span class="text-[color:var(--ink-3)]">— réponse en quelques minutes</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-5">
+            <span class="italic-serif text-[color:var(--sage-deep)] text-2xl leading-none">→</span>
+            <div>
+              <div class="serif text-xl mb-1">Courriel</div>
+              <a href="mailto:bonjour@lina-2cv.re" class="link-underline text-[color:var(--ink-2)]">bonjour@lina-2cv.re</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-5">
+            <span class="italic-serif text-[color:var(--sage-deep)] text-2xl leading-none">→</span>
+            <div>
+              <div class="serif text-xl mb-1">Garage</div>
+              <span class="text-[color:var(--ink-2)]">12 chemin des Filaos, Saint-Paul</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="md:col-span-7 grid grid-cols-2 gap-x-8 gap-y-2" onsubmit="event.preventDefault(); this.querySelector('.sent').classList.remove('hidden'); this.reset();">
+        <label class="col-span-2 text-xs tracking-widest uppercase text-[color:var(--ink-3)] mt-4">Votre nom</label>
+        <input class="form-field col-span-2" type="text" placeholder="Prénom Nom" required />
+
+        <label class="col-span-1 text-xs tracking-widest uppercase text-[color:var(--ink-3)] mt-6">Téléphone / WhatsApp</label>
+        <label class="col-span-1 text-xs tracking-widest uppercase text-[color:var(--ink-3)] mt-6">Date souhaitée</label>
+        <input class="form-field col-span-1" type="tel" placeholder="+262 …" required />
+        <input class="form-field col-span-1" type="date" />
+
+        <label class="col-span-2 text-xs tracking-widest uppercase text-[color:var(--ink-3)] mt-6">Occasion</label>
+        <select class="form-field col-span-2" required>
+          <option value="">Choisir une occasion…</option>
+          <option>Mariage</option>
+          <option>Shooting photo</option>
+          <option>Balade en couple</option>
+          <option>Sortie famille</option>
+          <option>Tourisme</option>
+          <option>Anniversaire / événement</option>
+        </select>
+
+        <label class="col-span-2 text-xs tracking-widest uppercase text-[color:var(--ink-3)] mt-6">Votre message</label>
+        <textarea class="form-field col-span-2" rows="3" placeholder="Parlez-nous de votre projet, du lieu, du nombre de personnes…"></textarea>
+
+        <div class="col-span-2 flex flex-wrap items-center justify-between gap-6 mt-10">
+          <p class="text-xs text-[color:var(--ink-3)] max-w-sm italic-serif">Vos informations restent confidentielles. Réponse personnelle sous 24 heures, jamais de mailing.</p>
+          <button class="btn-primary px-8 py-4 text-sm tracking-wide" type="submit">Envoyer ma demande</button>
+        </div>
+        <p class="sent hidden col-span-2 mt-6 p-4 text-sm" style="background:var(--cream);border:1px solid var(--sage);color:var(--sage-deep);">
+          Merci ! Votre demande est arrivée. Nous revenons vers vous très vite.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:var(--ink);color:var(--cream);">
+  <div class="max-w-[1380px] mx-auto px-6 md:px-10 py-20">
+    <div class="grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <div class="serif text-4xl mb-4">Lina</div>
+        <p class="italic-serif text-xl max-w-sm" style="color:var(--sage);">« La Réunion, à votre rythme, à votre style. »</p>
+      </div>
+      <div class="md:col-span-3 text-sm space-y-2">
+        <div class="eyebrow mb-3" style="color:rgba(244,239,230,.5);">Naviguer</div>
+        <a href="#vehicule" class="block link-underline">Le véhicule</a>
+        <a href="#occasions" class="block link-underline">Occasions</a>
+        <a href="#tarifs" class="block link-underline">Tarifs</a>
+        <a href="#galerie" class="block link-underline">Galerie</a>
+        <a href="#contact" class="block link-underline">Réserver</a>
+      </div>
+      <div class="md:col-span-2 text-sm space-y-2">
+        <div class="eyebrow mb-3" style="color:rgba(244,239,230,.5);">Suivre</div>
+        <a href="#" class="block link-underline">Instagram</a>
+        <a href="#" class="block link-underline">Facebook</a>
+        <a href="#" class="block link-underline">Pinterest</a>
+      </div>
+      <div class="md:col-span-2 text-sm space-y-2">
+        <div class="eyebrow mb-3" style="color:rgba(244,239,230,.5);">Contact</div>
+        <a href="https://wa.me/262692000000" class="block link-underline">WhatsApp</a>
+        <a href="mailto:bonjour@lina-2cv.re" class="block link-underline">Courriel</a>
+        <span class="block opacity-60">+262 692 00 00 00</span>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs" style="border-top:1px solid rgba(244,239,230,.15);color:rgba(244,239,230,.55);">
+      <span>© 2026 Lina — Location 2CV de collection · La Réunion · SIRET 000 000 000 00000</span>
+      <div class="flex gap-6">
+        <a href="#" class="link-underline">Mentions légales</a>
+        <a href="#" class="link-underline">CGV</a>
+        <a href="#" class="link-underline">Confidentialité</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<div class="wa-float">
+  <a href="https://wa.me/262692000000" aria-label="WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z"></path><path d="M9 10c.5 1.5 1.5 2.5 3 3l1.5-1.5 2.5 1c-.5 1.5-2 2.5-3.5 2.5A5 5 0 0 1 8 10.5 4 4 0 0 1 8.5 8L10 9.5z"></path></svg>
+    <span class="text-sm tracking-wide">WhatsApp</span>
+  </a>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+  <div class="frame photo">
+    <span class="lbl" id="lblb">PHOTO · 2CV</span>
+  </div>
+</div>
+
+<script>
+  // Lightbox
+  document.querySelectorAll('[data-lb]').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const lb = document.getElementById('lb');
+      const label = btn.querySelector('.lbl')?.textContent || 'PHOTO';
+      document.getElementById('lblb').textContent = label;
+      lb.classList.add('open');
+    });
+  });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.getElementById('lb').classList.remove('open'); });
+
+  // Smooth scroll fade-in. Hero is shown immediately; below-the-fold sections fade in.
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('visible'); });
+  },{threshold:0, rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('section').forEach(s=>{
+    s.classList.add('scroll-fade');
+    if(s.id==='hero'){ s.classList.add('visible'); }
+    else { io.observe(s); }
+  });
+</script>
+</body>
+</html>
